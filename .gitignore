@@ -1,0 +1,13 @@
+# Python environment
+env/
+
+# Environment variables
+.env
+
+# Byte-compiled files
+__pycache__/
+*.pyc
+
+# Django files
+/staticfiles/
+/media/

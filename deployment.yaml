@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-signup
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: django-app
+        image: umair81/django-latest:latest  # or use johndoe/myapp:latest if pulling from Docker Hub
+        ports:
+        - containerPort: 8000

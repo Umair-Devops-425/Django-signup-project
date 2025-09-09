@@ -1,0 +1,42 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    {% tailwind_css %}
+</head>
+<body class="min-h-screen bg-gradient-to-br from-green-900 via-green-500 to-green-400 flex items-center justify-center p-4">
+    <!-- Main Container -->
+    <div class="w-full max-w-md">
+        <!-- Card -->
+        <div class="bg-black rounded-2xl shadow-xl border border-transparent overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-green-600 to-green-600 px-8 py-6 text-center">
+                <h1 class="text-2xl font-bold text-white mb-2">Welcome!</h1>
+                <p class="text-indigo-100 text-sm">You have successfully logged in</p>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8 text-center space-y-6">
+                <!-- Welcome Message -->
+                <div>
+                    <p class="text-white text-lg">
+                        Hello, <span class="text-green-400 font-semibold">{{ user.name|default:"User" }}</span>
+                    </p>
+                </div>
+
+                <!-- Logout Button -->
+                {% comment %} <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-green-600 to-green-600 text-white font-semibold py-3 px-4 rounded-lg hover:from-green-700 hover:to-green-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Logout
+                    </button>
+                </form> {% endcomment %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
